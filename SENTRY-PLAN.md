@@ -38,7 +38,7 @@ Core logic lives in a standalone npm package (@portpilot/core) with no VS Code i
 - [x] 6. Implement access logging: record request metadata per link; unit-test log writes and filtering
 - [x] 7. Build CLI (list/expose/revoke/logs/conflicts) on top of core; verify with a real local server
 - [x] 8. Add TLS and secure link generation (random tokens, optional password hash); unit-test token uniqueness
-- [ ] 9. Write VS Code extension skeleton: package.json, activation, sidebar tree view, expose/revoke commands calling core
+- [x] 9. Write VS Code extension skeleton: package.json, activation, sidebar tree view, expose/revoke commands calling core
 - [ ] 10. Add VS Code status bar item and conflict warning notification; verify extension loads in Extension Development Host
 - [ ] 11. Add access log viewer webview in VS Code (requests, status, latency, per-link filter)
 - [ ] 12. Add end-to-end test: start core, expose a test server, hit the link, verify log entry and conflict handling
