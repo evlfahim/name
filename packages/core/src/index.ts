@@ -7,3 +7,4 @@ export function hello(): string {
 export * from './discovery.js';
 export * from './conflict.js';
 export * from './tunnel.js';
+export * from './links.js';
