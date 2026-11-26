@@ -44,3 +44,7 @@ Core logic lives in a standalone npm package (@portpilot/core) with no VS Code i
 - [x] 12. Add end-to-end test: start core, expose a test server, hit the link, verify log entry and conflict handling
 - [x] 13. Package core as npm library and extension as .vsix; document install and packaging
 - [x] 14. Write README: how to run CLI, how to run/install the VS Code extension, how to turn core into a plugin, self-hosting notes
+- [ ] 15. Debug and fix the `serve` command hang in packages/cli/src/cli.ts and packages/core/src/tunnel.ts (await server.ready / stdout buffering), then verify with curl
+- [ ] 16. Verify revoke and logs --token filtering end-to-end via the CLI
+- [ ] 17. Package the .vsix and run the extension host test to confirm the VS Code wrapper loads
+- [ ] 18. Remove committed .vscode-test/user-data and other build artifacts from the repo
