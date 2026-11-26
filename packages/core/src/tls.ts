@@ -1,4 +1,3 @@
-import selfsigned from 'selfsigned';
 import type { TlsOptions } from './tunnel.js';
 
 export interface SelfSignedCertOptions {
@@ -18,6 +17,8 @@ export interface SelfSignedCert {
 
 /** Generate a self-signed TLS certificate for the tunnel endpoint. */
 export async function generateSelfSignedCert(options: SelfSignedCertOptions = {}): Promise<SelfSignedCert> {
+  // Lazy-load selfsigned: importing it at module top-level can hang in some environments.
+  const { default: selfsigned } = await import('selfsigned');
   const hosts = options.hosts ?? ['localhost', '127.0.0.1'];
   const days = options.days ?? 365;
   const attrs = [{ name: 'commonName', value: hosts[0] }];

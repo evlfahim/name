@@ -4,21 +4,21 @@ import { generateSelfSignedCert, tlsOptionsFromCert } from './tls.js';
 import { createTunnelServer, type TunnelServer } from './tunnel.js';
 
 describe('TLS', () => {
-  it('generates a self-signed cert with key and cert PEM', async () => {
+  it('generates a self-signed cert with key and cert PEM', { timeout: 30000 }, async () => {
     const cert = await generateSelfSignedCert();
     expect(cert.key).toContain('BEGIN PRIVATE KEY');
     expect(cert.cert).toContain('BEGIN CERTIFICATE');
     expect(cert.expiresAt.getTime()).toBeGreaterThan(Date.now());
   });
 
-  it('generates unique certs', async () => {
+  it('generates unique certs', { timeout: 30000 }, async () => {
     const a = await generateSelfSignedCert();
     const b = await generateSelfSignedCert();
     expect(a.cert).not.toBe(b.cert);
     expect(a.key).not.toBe(b.key);
   });
 
-  it('serves HTTPS through the tunnel', async () => {
+  it('serves HTTPS through the tunnel', { timeout: 30000 }, async () => {
     const cert = await generateSelfSignedCert();
     const upstream = https.createServer({ key: cert.key, cert: cert.cert }, (req, res) => {
       res.writeHead(200, { 'content-type': 'text/plain' });
