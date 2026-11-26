@@ -30,7 +30,7 @@ TypeScript/Node (npm), core as a framework-agnostic library (discovery, tunnel c
 Core logic lives in a standalone npm package (@portpilot/core) with no VS Code imports; the VS Code extension is a thin wrapper (sidebar tree view, commands, status bar) that calls the core API. To turn it into a plugin: publish the core, then the extension activates it via require/import and registers commands; the same core can also back a web UI or CLI.
 
 ## Steps
-- [ ] 1. Set up npm workspace: packages/core, packages/cli, packages/vscode-extension; add vitest and a smoke test; run npm test
+- [x] 1. Set up npm workspace: packages/core, packages/cli, packages/vscode-extension; add vitest and a smoke test; run npm test
 - [ ] 2. Implement core server discovery: scan common dev ports and detect processes; unit-test with mocked ports
 - [ ] 3. Implement port conflict detection: check listeners and registered links; unit-test re-mapping logic
 - [ ] 4. Build local tunnel endpoint (Node HTTP server) that accepts client connections and proxies to localhost
