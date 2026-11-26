@@ -35,6 +35,10 @@
       {
         "command": "portpilot.checkConflicts",
         "title": "PortPilot: Check Port Conflicts"
+      },
+      {
+        "command": "portpilot.logs",
+        "title": "PortPilot: Show Access Log"
       }
     ],
     "viewsContainers": {

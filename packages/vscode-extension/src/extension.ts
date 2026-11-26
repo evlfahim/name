@@ -2,6 +2,7 @@ import * as vscode from 'vscode';
 import { discoverServers, checkPortConflict, findAvailablePort, LinkManager } from '@portpilot/core';
 import { PortPilotTreeProvider } from './tree.js';
 import { loadLinks, updateLink, addLink } from './store.js';
+import { LogViewerPanel } from './logViewer.js';
 
 let treeProvider: PortPilotTreeProvider | undefined;
 let statusBar: vscode.StatusBarItem | undefined;
@@ -80,7 +81,11 @@ export function activate(context: vscode.ExtensionContext): void {
     await showConflictWarning(true);
   });
 
-  context.subscriptions.push(refresh, expose, revoke, copyLink, conflicts);
+  const logs = vscode.commands.registerCommand('portpilot.logs', () => {
+    LogViewerPanel.show();
+  });
+
+  context.subscriptions.push(refresh, expose, revoke, copyLink, conflicts, logs);
 }
 
 async function getTunnelPort(): Promise<number> {

@@ -34,3 +34,5 @@ export function updateLink(idOrToken: string, patch: Partial<Link>): Link | null
   saveLinks(links);
   return links[idx];
 }
+
+export function accessLogFile(): string { return join(stateDir(), 'access-log.jsonl'); }
