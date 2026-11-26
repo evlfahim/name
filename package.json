@@ -1,0 +1,20 @@
+{
+  "name": "portpilot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first tunnel manager: discover dev servers, expose via secure links, log access, resolve port conflicts.",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@portpilot/cli",
+  "version": "0.1.0",
+  "description": "CLI for PortPilot.",
+  "type": "module",
+  "bin": {
+    "portpilot": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@portpilot/core": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}
