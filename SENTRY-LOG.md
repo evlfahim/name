@@ -1,0 +1,1 @@
+- 2026-11-26 10:26 Step 1 done: Set up npm workspace with packages/core (@portpilot/core), packages/cli (@portpilot/cli, portpilot bin), packages/vscode-extension (skeleton with hello command). Added vitest + vitest.config.ts, tsconfig.base.json, root scripts (test/build/typecheck). npm install, npm test (2 passing smoke tests), npm run build all pass. Committed.
