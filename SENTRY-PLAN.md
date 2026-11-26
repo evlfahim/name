@@ -47,4 +47,4 @@ Core logic lives in a standalone npm package (@portpilot/core) with no VS Code i
 - [x] 15. Debug and fix the `serve` command hang in packages/cli/src/cli.ts and packages/core/src/tunnel.ts (await server.ready / stdout buffering), then verify with curl
 - [x] 16. Verify revoke and logs --token filtering end-to-end via the CLI
 - [x] 17. Package the .vsix and run the extension host test to confirm the VS Code wrapper loads
-- [ ] 18. Remove committed .vscode-test/user-data and other build artifacts from the repo
+- [x] 18. Remove committed .vscode-test/user-data and other build artifacts from the repo
