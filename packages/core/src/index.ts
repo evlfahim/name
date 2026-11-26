@@ -9,3 +9,4 @@ export * from './conflict.js';
 export * from './tunnel.js';
 export * from './links.js';
 export * from './access-log.js';
+export * from './tls.js';

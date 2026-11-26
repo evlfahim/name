@@ -8,13 +8,20 @@ export interface TunnelRoute {
   targetPort: number;
   label?: string;
   useTls?: boolean;
+  /** Set false to accept self-signed upstream certificates. Defaults to true. */
+  tlsRejectUnauthorized?: boolean;
+}
+
+export interface TlsOptions {
+  key: string | Buffer;
+  cert: string | Buffer;
 }
 
 export interface TunnelServerOptions {
   host?: string;
   port?: number;
   routes?: TunnelRoute[];
-  tls?: { key: string | Buffer; cert: string | Buffer };
+  tls?: TlsOptions;
   requestTimeoutMs?: number;
   onRequest?: (info: TunnelRequestInfo) => void;
 }
@@ -86,7 +93,8 @@ export function createTunnelServer(options: TunnelServerOptions = {}): TunnelSer
       path: targetPath,
       method: req.method,
       headers: { ...filterHeaders(req.headers), host: `${route.targetHost}:${route.targetPort}` },
-      timeout: requestTimeoutMs
+      timeout: requestTimeoutMs,
+      ...(route.useTls ? { rejectUnauthorized: route.tlsRejectUnauthorized !== false } : {})
     }, (proxyRes) => {
       const headers = filterHeaders(proxyRes.headers);
       res.writeHead(proxyRes.statusCode ?? 502, headers);

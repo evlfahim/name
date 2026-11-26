@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { LinkManager, hashPassword, generateToken } from './links.js';
+import { LinkManager, hashPassword, hashPasswordLegacy, verifyPasswordHash, generateToken } from './links.js';
 
 describe('LinkManager', () => {
   it('creates links with unique tokens', () => {
@@ -48,7 +48,7 @@ describe('LinkManager', () => {
   it('verifies passwords', () => {
     const m = new LinkManager();
     const link = m.create({ targetPort: 3000, password: 'secret' });
-    expect(link.passwordHash).toBe(hashPassword('secret'));
+    expect(link.passwordHash).toMatch(/^scrypt:/);
     expect(m.verifyPassword(link, 'secret')).toBe(true);
     expect(m.verifyPassword(link, 'wrong')).toBe(false);
   });
@@ -61,6 +61,16 @@ describe('LinkManager', () => {
     m.revoke(keep.id, now);
     expect(m.purgeExpired(now + 1000)).toBe(2);
     expect(m.list({ includeExpired: true, includeRevoked: true })).toHaveLength(0);
+  });
+
+  it('verifies legacy sha256 hashes', () => {
+    const legacy = hashPasswordLegacy('secret');
+    expect(verifyPasswordHash('secret', legacy)).toBe(true);
+    expect(verifyPasswordHash('nope', legacy)).toBe(false);
+  });
+
+  it('produces unique password hashes for the same password', () => {
+    expect(hashPassword('same')).not.toBe(hashPassword('same'));
   });
 
   it('generates unique tokens', () => {

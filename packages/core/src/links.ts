@@ -1,4 +1,4 @@
-import { randomBytes, createHash } from 'node:crypto';
+import { randomBytes, createHash, scryptSync, timingSafeEqual } from 'node:crypto';
 
 export interface Link {
   id: string;
@@ -22,7 +22,29 @@ export interface CreateLinkOptions {
 }
 
 export function hashPassword(password: string): string {
+  const salt = randomBytes(16).toString('hex');
+  const hash = scryptSync(password, salt, 32).toString('hex');
+  return `scrypt:${salt}:${hash}`;
+}
+
+/** Legacy sha256 hash (kept for backward compatibility with older links). */
+export function hashPasswordLegacy(password: string): string {
   return createHash('sha256').update(password).digest('hex');
+}
+
+export function verifyPasswordHash(password: string, stored: string): boolean {
+  if (stored.startsWith('scrypt:')) {
+    const [, salt, hash] = stored.split(':');
+    const candidate = scryptSync(password, salt, 32).toString('hex');
+    const a = Buffer.from(candidate, 'hex');
+    const b = Buffer.from(hash, 'hex');
+    return a.length === b.length && timingSafeEqual(a, b);
+  }
+  // legacy sha256
+  const candidate = hashPasswordLegacy(password);
+  const a = Buffer.from(candidate);
+  const b = Buffer.from(stored);
+  return a.length === b.length && timingSafeEqual(a, b);
 }
 
 export function generateToken(): string {
@@ -85,7 +107,7 @@ export class LinkManager {
 
   verifyPassword(link: Link, password: string): boolean {
     if (link.passwordHash == null) return true;
-    return hashPassword(password) === link.passwordHash;
+    return verifyPasswordHash(password, link.passwordHash);
   }
 
   /** Remove expired links; returns count removed. */
