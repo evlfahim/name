@@ -2,18 +2,40 @@
   "name": "portpilot-vscode",
   "displayName": "PortPilot",
   "version": "0.1.0",
-  "description": "VS Code extension for PortPilot.",
+  "description": "Local-first tunnel manager: discover dev servers, expose via secure links, track access.",
   "publisher": "portpilot",
-  "engines": {
-    "vscode": "^1.85.0"
-  },
+  "engines": { "vscode": "^1.85.0" },
   "categories": ["Other"],
   "activationEvents": ["onStartupFinished"],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
-      { "command": "portpilot.hello", "title": "PortPilot: Hello" }
-    ]
+      { "command": "portpilot.refresh", "title": "PortPilot: Refresh" },
+      { "command": "portpilot.expose", "title": "PortPilot: Expose Server" },
+      { "command": "portpilot.revoke", "title": "PortPilot: Revoke Link" },
+      { "command": "portpilot.copyLink", "title": "PortPilot: Copy Link" },
+      { "command": "portpilot.checkConflicts", "title": "PortPilot: Check Port Conflicts" }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "portpilot", "title": "PortPilot", "icon": "media/icon.svg" }
+      ]
+    },
+    "views": {
+      "portpilot": [
+        { "id": "portpilot.servers", "name": "Servers & Links" }
+      ]
+    },
+    "configuration": {
+      "title": "PortPilot",
+      "properties": {
+        "portpilot.tunnelPort": {
+          "type": "number",
+          "default": 8787,
+          "description": "Local tunnel endpoint port used for shareable links."
+        }
+      }
+    }
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

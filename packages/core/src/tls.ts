@@ -21,9 +21,13 @@ export async function generateSelfSignedCert(options: SelfSignedCertOptions = {}
   const hosts = options.hosts ?? ['localhost', '127.0.0.1'];
   const days = options.days ?? 365;
   const attrs = [{ name: 'commonName', value: hosts[0] }];
-  const altNames = hosts.map(h => (h.includes('.') || h === 'localhost' ? { type: 'dns' as const, value: h } : { type: 'ip' as const, value: h }));
+  const altNames = hosts.map(h =>
+    h.includes('.') || h === 'localhost'
+      ? { type: 2 as const, value: h }
+      : { type: 7 as const, ip: h }
+  );
   const pems = await selfsigned.generate(attrs, {
-    days,
+    notAfterDate: new Date(Date.now() + days * 86_400_000),
     keySize: options.keySize ?? 2048,
     extensions: [{ name: 'subjectAltName', altNames }],
   });
