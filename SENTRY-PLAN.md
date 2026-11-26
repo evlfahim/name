@@ -36,7 +36,7 @@ Core logic lives in a standalone npm package (@portpilot/core) with no VS Code i
 - [x] 4. Build local tunnel endpoint (Node HTTP server) that accepts client connections and proxies to localhost
 - [x] 5. Implement link manager: create/revoke/expire links with optional password and TTL; unit-test expiry and revocation
 - [x] 6. Implement access logging: record request metadata per link; unit-test log writes and filtering
-- [ ] 7. Build CLI (list/expose/revoke/logs/conflicts) on top of core; verify with a real local server
+- [x] 7. Build CLI (list/expose/revoke/logs/conflicts) on top of core; verify with a real local server
 - [ ] 8. Add TLS and secure link generation (random tokens, optional password hash); unit-test token uniqueness
 - [ ] 9. Write VS Code extension skeleton: package.json, activation, sidebar tree view, expose/revoke commands calling core
 - [ ] 10. Add VS Code status bar item and conflict warning notification; verify extension loads in Extension Development Host
