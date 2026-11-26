@@ -13,7 +13,7 @@
   "activationEvents": [
     "onStartupFinished"
   ],
-  "main": "./dist/extension.js",
+  "main": "./dist/extension.cjs",
   "contributes": {
     "commands": [
       {
@@ -70,10 +70,12 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "rm -rf dist && tsc -p tsconfig.json && node build.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node ./dist/runTest.js",
-    "test:headless": "xvfb-run -a node ./dist/runTest.js"
+    "test:headless": "xvfb-run -a node ./dist/runTest.js",
+    "package": "vsce package --no-dependencies",
+    "prepackage": "npm run build"
   },
   "dependencies": {
     "@portpilot/core": "*"
@@ -81,7 +83,20 @@
   "devDependencies": {
     "@types/vscode": "^1.85.0",
     "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
     "typescript": "^5.6.0"
   },
-  "type": "module"
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "tunnel",
+    "localhost",
+    "dev-server",
+    "share"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/portpilot/portpilot.git"
+  }
 }

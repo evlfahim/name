@@ -42,5 +42,5 @@ Core logic lives in a standalone npm package (@portpilot/core) with no VS Code i
 - [x] 10. Add VS Code status bar item and conflict warning notification; verify extension loads in Extension Development Host
 - [x] 11. Add access log viewer webview in VS Code (requests, status, latency, per-link filter)
 - [x] 12. Add end-to-end test: start core, expose a test server, hit the link, verify log entry and conflict handling
-- [ ] 13. Package core as npm library and extension as .vsix; document install and packaging
+- [x] 13. Package core as npm library and extension as .vsix; document install and packaging
 - [ ] 14. Write README: how to run CLI, how to run/install the VS Code extension, how to turn core into a plugin, self-hosting notes

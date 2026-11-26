@@ -23,5 +23,16 @@
   },
   "dependencies": {
     "selfsigned": "^5.5.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "tunnel",
+    "localhost",
+    "dev-server",
+    "share"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/portpilot/portpilot.git"
   }
 }

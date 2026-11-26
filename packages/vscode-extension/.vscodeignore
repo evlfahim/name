@@ -1,0 +1,9 @@
+src/**
+node_modules/**
+.vscode-test/**
+build.mjs
+**/*.map
+tsconfig.json
+.vscodeignore
+dist/runTest.*
+dist/suite/**
