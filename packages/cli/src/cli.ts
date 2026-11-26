@@ -74,9 +74,12 @@ program.command('revoke')
   .description('Revoke a link by id or token')
   .argument('<idOrToken>', 'link id or token')
   .action((idOrToken) => {
+    const links = loadLinks();
+    const existing = links.find(l => l.id === idOrToken || l.token === idOrToken);
+    if (!existing) { console.error(`Link not found: ${idOrToken}`); process.exitCode = 1; return; }
+    if (existing.revokedAt != null) { console.log(`Link ${existing.id} is already revoked.`); return; }
     const updated = updateLink(idOrToken, { revokedAt: Date.now() });
-    if (!updated) { console.error(`Link not found: ${idOrToken}`); process.exitCode = 1; return; }
-    console.log(`Revoked link ${updated.id}`);
+    console.log(`Revoked link ${updated!.id}`);
   });
 
 program.command('logs')
