@@ -69,7 +69,7 @@ export async function discoverServers(options: DiscoveryOptions = {}): Promise<D
   const results = await Promise.all(ports.map(async (port) => {
     const open = await portChecker(host, port, timeoutMs);
     if (!open) return null;
-    const proc = await processDetector(port).catch(() => ({}));
+    const proc: { pid?: number; processName?: string } = await processDetector(port).catch(() => ({}));
     return { host, port, pid: proc.pid, processName: proc.processName } as DiscoveredServer;
   }));
 

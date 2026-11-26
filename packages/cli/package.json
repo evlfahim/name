@@ -12,7 +12,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@portpilot/core": "*"
+    "@portpilot/core": "*",
+    "commander": "^12.1.0"
   },
   "devDependencies": {
     "typescript": "^5.6.0"
