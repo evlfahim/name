@@ -34,7 +34,7 @@ Core logic lives in a standalone npm package (@portpilot/core) with no VS Code i
 - [x] 2. Implement core server discovery: scan common dev ports and detect processes; unit-test with mocked ports
 - [x] 3. Implement port conflict detection: check listeners and registered links; unit-test re-mapping logic
 - [x] 4. Build local tunnel endpoint (Node HTTP server) that accepts client connections and proxies to localhost
-- [ ] 5. Implement link manager: create/revoke/expire links with optional password and TTL; unit-test expiry and revocation
+- [x] 5. Implement link manager: create/revoke/expire links with optional password and TTL; unit-test expiry and revocation
 - [ ] 6. Implement access logging: record request metadata per link; unit-test log writes and filtering
 - [ ] 7. Build CLI (list/expose/revoke/logs/conflicts) on top of core; verify with a real local server
 - [ ] 8. Add TLS and secure link generation (random tokens, optional password hash); unit-test token uniqueness
